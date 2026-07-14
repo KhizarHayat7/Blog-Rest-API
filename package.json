@@ -1,0 +1,18 @@
+{
+  "name": "blogrestapi",
+  "version": "1.0.0",
+  "description": "A Backend Simple Project for training",
+  "license": "ISC",
+  "author": "Khizar hayat",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "pg": "^8.22.0",
+    "postgres": "^3.4.9"
+  }
+}
