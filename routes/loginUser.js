@@ -1,31 +1,34 @@
 
 import pool from '../db.js'
 import bcrypt from 'bcrypt'
+import express from 'express'
 
-export const loginUser = async (req)=>{
+
+export const loginUser = async (req,res)=>{
     try{
-        let body = ''
-        for await(const chunk of req){
-            body +=chunk
-        }
-
-        const userData = JSON.parse(body)
+        
+        let responce = ''
+        const userData = req.body
 
         const data = await pool.query('SELECT username , password FROM users WHERE username = $1', [userData.username])
         const users = data.rows[0]
         if(!users){
-            return 'User Not found!!'
+             responce =  'User Not found!!'
+             res.status(404).json({message : responce})
         }
 
         const isMatch = await bcrypt.compare(userData.password,users.password)
         if(isMatch){
-            return "SUccessfully login"
-        }
-        
-        else{
-            return "Worng Password!"
+            responce =  "SUccessfully login"
+             res.status(200).json({message : responce})
         }
 
+        
+        else{
+            responce =  "Worng Password!"
+            res.status(401).json({message : responce})
+        }
+        
 
 
     }catch(err){

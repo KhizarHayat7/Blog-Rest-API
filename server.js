@@ -1,26 +1,31 @@
-import http from "node:http"
+import {userAuth} from './path/userControl.js'
 import path from "node:path"
+import express from 'express'
+import {userInfo} from './path/UserAbout.js'
+import { postInfo , commentInfo} from './path/functionality.js'
 
-import { userControl} from './path/userControl.js'
-import { functionality} from './commentRoutes/functionality.js'
-import { router} from './site.js'
+
 import dotenv from 'dotenv'
 dotenv.config()
 
-
-
-
 const PORT = process.env.PORT | 8080;
 
+const app = express()
 
-const server = http.createServer(async(req,res)=>{
+app.use(express.json())
+
+app.use("/User",userAuth)
+
+app.use('/UserInfo',userInfo)
+
+app.use('/Credit',postInfo)
+
+app.use('/HeelBack',commentInfo)
 
 
-
-   await router(req,res)
-
-    
-
+app.use((req,res)=>{
+   res.status(404).json({message : "The route you are looking for not found"})
 })
 
-server.listen(PORT,()=>{ console.log(`Server is running on http://localhost:${PORT}`)})
+
+app.listen(PORT,()=>{ console.log(`Server is running on http://localhost:${PORT}`)})
